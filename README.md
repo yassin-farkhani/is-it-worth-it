@@ -1,5 +1,7 @@
 # Is It Worth It
 
+![reviewed with AI assistance](https://img.shields.io/badge/reviewed%20with-AI%20assistance-yellowgreen)
+
 Una web sencilla que traduce el precio de una compra a tiempo de trabajo. Introduces lo que ganas por hora y lo que cuesta el artículo, y te dice cuánto tendrías que trabajar para pagarlo.
 
 ## Características
@@ -8,7 +10,7 @@ Una web sencilla que traduce el precio de una compra a tiempo de trabajo. Introd
 - **Unidad según el resultado**: se muestra en minutos, horas, días, semanas o meses de trabajo.
 - **Desglose**: muestra también el equivalente en horas, días y semanas, cuando llega al menos a una unidad.
 
-El cálculo divide el precio entre los ingresos por hora, con jornadas de 8 horas, semanas de 5 días y meses de 4 semanas. La interfaz está en inglés y los importes se muestran en dólares.
+El cálculo divide el precio entre los ingresos por hora, con jornadas de 8 horas, semanas de 5 días y meses de 4,33 semanas de media (52 / 12). La interfaz está en inglés y los importes se muestran en dólares.
 
 ## Instalación
 
