@@ -1,5 +1,7 @@
 # Is It Worth It
 
+![reviewed with AI assistance](https://img.shields.io/badge/reviewed%20with-AI%20assistance-yellowgreen)
+
 Una web sencilla que traduce el precio de una compra a tiempo de trabajo. Introduces lo que ganas por hora y lo que cuesta el artículo, y te dice cuánto tendrías que trabajar para pagarlo.
 
 ## Características
