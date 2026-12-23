@@ -26,21 +26,29 @@ function calculateTime(hourlyRate, itemPrice) {
     return { hours, days, weeks, months };
 }
 
+// compare rounded values so the unit always matches the number shown
+function roundToTenth(value) {
+    return Number(value.toFixed(1));
+}
+
+function pluralize(value, unit) {
+    return roundToTenth(value) === 1 ? unit : `${unit}s`;
+}
+
 function formatTime(value, unit) {
-    const rounded = value.toFixed(1);
-    return `${rounded} ${unit}${value !== 1 ? 's' : ''}`;
+    return `${value.toFixed(1)} ${pluralize(value, unit)}`;
 }
 
 function getMainDisplay(result) {
     if (!result) return null;
 
-    if (result.hours < 1) {
+    if (roundToTenth(result.hours * 60) < 60) {
         return formatTime(result.hours * 60, 'minute');
-    } else if (result.hours < 8) {
+    } else if (roundToTenth(result.hours) < 8) {
         return formatTime(result.hours, 'hour');
-    } else if (result.days < 5) {
+    } else if (roundToTenth(result.days) < 5) {
         return formatTime(result.days, 'day');
-    } else if (result.weeks < 4) {
+    } else if (roundToTenth(result.months) < 1) {
         return formatTime(result.weeks, 'week');
     } else {
         return formatTime(result.months, 'month');
@@ -51,7 +59,7 @@ function createBreakdownCard(value, unit) {
     return `
         <div class="breakdown-card">
             <p class="breakdown-value">${value.toFixed(1)}</p>
-            <p class="breakdown-unit">${unit}</p>
+            <p class="breakdown-unit">${pluralize(value, unit)}</p>
         </div>
     `;
 }
@@ -70,14 +78,14 @@ function calculateAndDisplay() {
         
         let breakdownHTML = '';
         
-        if (result.hours >= 1) {
-            breakdownHTML += createBreakdownCard(result.hours, 'hours');
+        if (roundToTenth(result.hours * 60) >= 60) {
+            breakdownHTML += createBreakdownCard(result.hours, 'hour');
         }
-        if (result.days >= 1) {
-            breakdownHTML += createBreakdownCard(result.days, 'days');
+        if (roundToTenth(result.hours) >= 8) {
+            breakdownHTML += createBreakdownCard(result.days, 'day');
         }
-        if (result.weeks >= 1) {
-            breakdownHTML += createBreakdownCard(result.weeks, 'weeks');
+        if (roundToTenth(result.days) >= 5) {
+            breakdownHTML += createBreakdownCard(result.weeks, 'week');
         }
         
         breakdown.innerHTML = breakdownHTML;
