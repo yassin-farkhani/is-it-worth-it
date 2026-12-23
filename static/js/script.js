@@ -21,7 +21,7 @@ function calculateTime(hourlyRate, itemPrice) {
     const hours = price / rate;
     const days = hours / 8; // asumimos una jornada laboral de 8 horas
     const weeks = days / 5; // asumimos 5 días laborales por semana
-    const months = weeks / 4; // aproximacion
+    const months = weeks / (52 / 12); // average weeks per month
 
     return { hours, days, weeks, months };
 }
