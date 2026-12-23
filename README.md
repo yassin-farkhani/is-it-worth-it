@@ -1,24 +1,26 @@
 # Is It Worth It
 
-Este programa está diseñado para ayudar a los usuarios a evaluar si una compra o inversión vale la pena. A través de una interfaz sencilla, los usuarios pueden ingresar detalles sobre el artículo o la inversión que están considerando y recibir recomendaciones basadas en varios factores.
+Una web sencilla que traduce el precio de una compra a tiempo de trabajo. Introduces lo que ganas por hora y lo que cuesta el artículo, y te dice cuánto tendrías que trabajar para pagarlo.
 
 ## Características
 
-- **Interfaz fácil de usar**: Navega sin complicaciones.
-- **Evaluación de costos**: Compara el costo del artículo con su valor percibido.
-- **Recomendaciones personalizadas**: Basadas en tus preferencias y necesidades.
+- **Cálculo al momento**: el resultado se actualiza mientras escribes.
+- **Unidad según el resultado**: se muestra en minutos, horas, días, semanas o meses de trabajo.
+- **Desglose**: muestra también el equivalente en horas, días y semanas, cuando llega al menos a una unidad.
+
+El cálculo divide el precio entre los ingresos por hora, con jornadas de 8 horas, semanas de 5 días y meses de 4 semanas. La interfaz está en inglés y los importes se muestran en dólares.
 
 ## Instalación
 
-Para instalar el programa, sigue estos pasos:
+Necesitas Python y Git.
 
 1. Clona el repositorio:
    ```
-   git clone <URL del repositorio>
+   git clone https://github.com/yassin-farkhani/is-it-worth-it.git
    ```
-2. Navega al directorio del proyecto:
+2. Entra en el directorio del proyecto:
    ```
-   cd isitworthit
+   cd is-it-worth-it
    ```
 3. Instala las dependencias:
    ```
@@ -27,9 +29,18 @@ Para instalar el programa, sigue estos pasos:
 
 ## Uso
 
-Para ejecutar el programa, utiliza el siguiente comando:
+Arranca la aplicación:
 ```
 python app.py
+```
+
+Abre http://127.0.0.1:5000 en el navegador. Solo es accesible desde tu propio equipo y arranca sin modo depuración.
+
+### Desarrollo
+
+Para trabajar con recarga automática y depurador, también solo en local:
+```
+flask --app app run --debug
 ```
 
 ## Licencia
